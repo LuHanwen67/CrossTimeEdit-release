@@ -5,52 +5,284 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="CrossTimeEdit and VIGOR-his: a decade-spanning cross-view dataset and reward-guided editing for historical street-view generation.">
 <title>CrossTimeEdit</title>
-<link rel="stylesheet" href="style.v4.css?v=20260930-resources-grid">
-<script src="reveal.js?v=20260928-reveal-natural-exit" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.v4.css?v=20261220-visual-polish">
+<script src="reveal.js?v=20261220-visual-polish" defer></script>
 </head>
 <body>
 <div class="map-backdrop" aria-hidden="true"></div>
-<header class="topbar"><a class="brand" href="#top"><em>CrossTimeEdit</em></a><nav aria-label="Primary navigation"><a href="#abstract">Abstract</a><a href="#dataset">VIGOR-his</a><a href="#method">CrossTimeEdit</a><a href="#results">Results</a></nav></header>
+<header class="topbar">
+  <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span><em>CrossTimeEdit</em></a>
+  <nav aria-label="Primary navigation">
+    <a href="#abstract">Abstract</a>
+    <a href="#dataset">VIGOR-his</a>
+    <a href="#method">CrossTimeEdit</a>
+    <a href="#results">Results</a>
+  </nav>
+  <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar"></span></div>
+</header>
+
 <main id="top">
 <section class="hero wrap">
-<h1><em>CrossTimeEdit</em></h1>
-<p class="subtitle"><strong>A Decade-Spanning Cross-View Dataset and Reward-Guided Editing for Historical Street-View Generation</strong></p>
-<p class="authors"><span>Hanwen Lu<sup>1,*</sup></span> <span>Jun He<sup>1,*</sup></span> <span>Mingjia Yang<sup>1</sup></span> <span>Hao Wei<sup>1</sup></span> <span>Jinhao Huang<sup>1</sup></span> <span>Yi Lin<sup>1</sup></span> <span>Xiang Zhang<sup>1,†</sup></span></p>
-<p class="affiliation notes"><sup>1</sup> Sun Yat-sen University</p><p class="notes"><sup>*</sup> Equal contribution &nbsp;&nbsp; <sup>†</sup> Corresponding author</p>
-<div class="actions"><a class="button primary" href="https://arxiv.org/abs/2609.36616">arXiv</a><a class="button" href="https://github.com/LuHanwen67/CrossTimeEdit-release">Code</a><a class="button" href="https://huggingface.co/LuHanwen/CrossTimeEdit-LoRA">Model weights</a><a class="button" href="https://huggingface.co/datasets/LuHanwen/VIGOR-his-metadata">Dataset</a></div>
+  <p class="venue-wrap"><span class="venue-badge"><span class="venue-dot" aria-hidden="true"></span>ICLR 2027</span></p>
+  <h1><em>CrossTimeEdit</em></h1>
+  <p class="subtitle"><strong>A Decade-Spanning Cross-View Dataset and Reward-Guided Editing for Historical Street-View Generation</strong></p>
+  <p class="authors"><span>Hanwen Lu<sup>1,*</sup></span> <span>Jun He<sup>1,*</sup></span> <span>Mingjia Yang<sup>1</sup></span> <span>Hao Wei<sup>1</sup></span> <span>Jinhao Huang<sup>1</sup></span> <span>Yi Lin<sup>1</sup></span> <span>Xiang Zhang<sup>1,†</sup></span></p>
+  <p class="affiliation notes"><sup>1</sup> Sun Yat-sen University</p>
+  <p class="notes"><sup>*</sup> Equal contribution &nbsp;&nbsp; <sup>†</sup> Corresponding author</p>
+  <div class="actions">
+    <a class="button primary" href="https://arxiv.org/abs/2609.36616" target="_blank" rel="noopener">
+      <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+      <span>arXiv</span>
+    </a>
+    <a class="button" href="https://github.com/LuHanwen67/CrossTimeEdit-release" target="_blank" rel="noopener">
+      <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+      <span>Code</span>
+    </a>
+    <a class="button" href="https://huggingface.co/LuHanwen/CrossTimeEdit-LoRA" target="_blank" rel="noopener">
+      <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      <span>Model weights</span>
+    </a>
+    <a class="button" href="https://huggingface.co/datasets/LuHanwen/VIGOR-his-metadata" target="_blank" rel="noopener">
+      <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+      <span>Dataset</span>
+    </a>
+  </div>
 </section>
-<section class="section wrap" id="abstract"><h2>Abstract</h2><div class="prose"><p>Historical street-view imagery records urban evolution, but uneven coverage leaves substantial gaps in historical records. Generating plausible past appearances requires restoring changed structures while preserving persistent scene content. We construct VIGOR-his, a decade-spanning cross-view dataset containing 43,653 location-level quadruplets across 11 cities on three continents. Its automated pipeline performs spatial pairing, consistency screening, change classification, and the generation and validation of satellite-based change descriptions and local editing instructions. Based on VIGOR-his, we propose CrossTimeEdit, a model that reformulates historical street-view generation as editing, using recent street views to constrain viewpoint and unchanged appearance and temporal satellite differences as change evidence. Starting from FLUX.2 [Klein] 4B, we train CrossTimeEdit through supervised fine-tuning (SFT) followed by online reinforcement learning (RL). We design three street-view editing criteria, namely Instruction Alignment (IA), Background Preservation (BP), and Quality and Physical Plausibility (QP), as both RL reward dimensions and evaluation metrics. We optimize this multi-reward objective using Within Group Relative Policy Optimization for flow-matching models (Flow-GRPO) with Group reward-Decoupled Normalization Policy Optimization (GDPO), which normalizes each reward dimension before aggregation. CrossTimeEdit improves overall performance across the three editing criteria by 17.12% over the pretrained baseline and outperforms cross-view generation models in scene consistency, visual realism, and perceptual quality.</p></div><figure id="figure-1"><a href="assets/figure1.webp" target="_blank" rel="noopener" aria-label="Open Figure 1 at full resolution"><img width="3000" height="1179" src="assets/figure1.webp" alt="Comparison with existing cross-view datasets. VIGOR-his dataset provides four features to our CrossTimeEdit: (1) paired earlier and recent street and satellite views spanning approximately a decade; (2) acquisition-period matching and Gemini-based screening for cross-view scene consistency; (3) geographic coverage across 11 cities on three continents; and (4) change categories, satellite-based change descriptions, and local editing instructions, supporting historical street-view generation from cross-view change evidence." fetchpriority="high"></a><figcaption><em><strong>Figure 1.</strong> Comparison with existing cross-view datasets. VIGOR-his dataset provides four features to our CrossTimeEdit: (1) paired earlier and recent street and satellite views spanning approximately a decade; (2) acquisition-period matching and Gemini-based screening for cross-view scene consistency; (3) geographic coverage across 11 cities on three continents; and (4) change categories, satellite-based change descriptions, and local editing instructions, supporting historical street-view generation from cross-view change evidence.</em></figcaption></figure></section>
-<section class="section wrap" id="dataset"><h2>VIGOR-his</h2>
-<div class="prose"><p>VIGOR-his provides <strong>43,653 location-level cross-view quadruplets</strong> across <strong>11 cities on three continents</strong>, pairing earlier and recent street and satellite views approximately a decade apart. Change categories, satellite-based change descriptions, and local editing instructions support historical street-view generation and location-level urban spatio-temporal analysis.</p></div>
-<figure class="pdf-table" id="table-1"><p class="table-caption" id="table-1-caption"><em><strong>Table 1.</strong> Comparison with related cross-view and temporal datasets. ✓: provided; ✗: not provided in the cited release.</em></p><a href="assets/table1.png" target="_blank" rel="noopener" aria-label="Open Table 1 at full resolution"><img src="assets/table1.png" width="2400" height="666" alt="Table 1, cropped directly from the paper PDF. Table 1. Comparison with related cross-view and temporal datasets. ✓: provided; ✗: not provided in the cited release." loading="lazy"></a></figure>
-<figure id="figure-2"><a href="assets/figure2.webp" target="_blank" rel="noopener" aria-label="Open Figure 2 at full resolution"><img width="3000" height="1512" src="assets/figure2.webp" alt="VIGOR-his dataset construction pipeline, including data preprocessing, viewpoint screening and change classification, cross-view and temporal consistency screening, satellite-based change description generation, local editing instruction generation, and instruction consistency validation. Temporal satellite differences guide instructions describing the earlier states of changed regions, while recent street views anchor viewpoint and unchanged appearance." loading="lazy"></a><figcaption><em><strong>Figure 2.</strong> VIGOR-his dataset construction pipeline, including data preprocessing, viewpoint screening and change classification, cross-view and temporal consistency screening, satellite-based change description generation, local editing instruction generation, and instruction consistency validation. Temporal satellite differences guide instructions describing the earlier states of changed regions, while recent street views anchor viewpoint and unchanged appearance.</em></figcaption></figure>
-<div class="stages"><article><span class="stage-label">Stage 1</span><h3>Data collection and pre-processing</h3><p>Collect earlier and recent observations, pair images using panorama identifiers, capture times, and GPS coordinates, and align panoramas to a common north-facing convention.</p></article>
-<article><span class="stage-label">Stage 2</span><h3>Change classification and consistency screening</h3><p>Screen viewpoint alignment, classify building and road changes, and retain quadruplets that pass the applicable cross-view and temporal consistency checks.</p></article>
-<article><span class="stage-label">Stage 3</span><h3>Satellite-grounded instruction generation</h3><p>Describe temporal satellite changes along four viewing directions and translate them into local instructions specifying earlier states and unchanged content.</p></article>
-<article><span class="stage-label">Stage 4</span><h3>Instruction validation</h3><p>Validate instructions against paired street views to check whether requested edits agree with earlier observations and preserve unchanged regions.</p></article></div>
-<figure id="figure-6"><a href="assets/figure6.webp" target="_blank" rel="noopener" aria-label="Open Figure 6 at full resolution"><img width="3000" height="2455" src="assets/figure6.webp" alt="Representative VIGOR-his samples and their complete local editing instructions. Each sample contains a temporal cross-view quadruplet of co-located earlier/recent satellite images and street-view panoramas. From top to bottom, the examples cover no change (two locations), building changes, road changes, and combined building and road changes. The instructions organize the panorama by viewing direction and specify region-level `MODIFY' or `PRESERVE' operations." loading="lazy"></a><figcaption><em><strong>Figure 6.</strong> Representative VIGOR-his samples and their complete local editing instructions. Each sample contains a temporal cross-view quadruplet of co-located earlier/recent satellite images and street-view panoramas. From top to bottom, the examples cover no change (two locations), building changes, road changes, and combined building and road changes. The instructions organize the panorama by viewing direction and specify region-level `MODIFY' or `PRESERVE' operations.</em></figcaption></figure>
+
+<section class="section wrap" id="abstract">
+  <h2>Abstract</h2>
+  <div class="prose"><p>Historical street-view imagery records urban evolution, but uneven coverage leaves substantial gaps in historical records. Generating plausible past appearances requires restoring changed structures while preserving persistent scene content. We construct VIGOR-his, a decade-spanning cross-view dataset containing 43,653 location-level quadruplets across 11 cities on three continents. Its automated pipeline performs spatial pairing, consistency screening, change classification, and the generation and validation of satellite-based change descriptions and local editing instructions. Based on VIGOR-his, we propose CrossTimeEdit, a model that reformulates historical street-view generation as editing, using recent street views to constrain viewpoint and unchanged appearance and temporal satellite differences as change evidence. Starting from FLUX.2 [Klein] 4B, we train CrossTimeEdit through supervised fine-tuning (SFT) followed by online reinforcement learning (RL). We design three street-view editing criteria, namely Instruction Alignment (IA), Background Preservation (BP), and Quality and Physical Plausibility (QP), as both RL reward dimensions and evaluation metrics. We optimize this multi-reward objective using Within Group Relative Policy Optimization for flow-matching models (Flow-GRPO) with Group reward-Decoupled Normalization Policy Optimization (GDPO), which normalizes each reward dimension before aggregation. CrossTimeEdit improves overall performance across the three editing criteria by 17.12% over the pretrained baseline and outperforms cross-view generation models in scene consistency, visual realism, and perceptual quality.</p></div>
+  <figure id="figure-1">
+    <a href="assets/figure1.webp" target="_blank" rel="noopener" aria-label="Open Figure 1 at full resolution">
+      <img width="3000" height="1179" src="assets/figure1.webp" alt="Comparison with existing cross-view datasets. VIGOR-his dataset provides four features to our CrossTimeEdit: (1) paired earlier and recent street and satellite views spanning approximately a decade; (2) acquisition-period matching and Gemini-based screening for cross-view scene consistency; (3) geographic coverage across 11 cities on three continents; and (4) change categories, satellite-based change descriptions, and local editing instructions, supporting historical street-view generation from cross-view change evidence." fetchpriority="high">
+      <span class="zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>Expand</span>
+    </a>
+    <figcaption><em><strong>Figure 1.</strong> Comparison with existing cross-view datasets. VIGOR-his dataset provides four features to our CrossTimeEdit: (1) paired earlier and recent street and satellite views spanning approximately a decade; (2) acquisition-period matching and Gemini-based screening for cross-view scene consistency; (3) geographic coverage across 11 cities on three continents; and (4) change categories, satellite-based change descriptions, and local editing instructions, supporting historical street-view generation from cross-view change evidence.</em></figcaption>
+  </figure>
 </section>
-<section class="section wrap" id="method"><h2>CrossTimeEdit</h2>
-<div class="prose"><p>CrossTimeEdit formulates historical street-view generation as local image editing. A recent street view constrains viewpoint and unchanged appearance, while a satellite-derived instruction specifies the earlier states of changed regions. Earlier street views provide supervision and evaluation targets, but are not generation inputs.</p></div>
-<div class="method-steps"><article><span class="stage-label">01 / Supervised initialization</span><h3>Learn editing and preservation</h3><p>We train LoRA adapters on FLUX.2 [Klein] 4B using VIGOR-his. Changed samples teach historical editing, while no-change samples provide identity supervision for content preservation.</p></article>
-<article><span class="stage-label">02 / Three-criterion rewards</span><h3>Assess complementary requirements</h3><p>Instruction Alignment (IA), Background Preservation (BP), and Quality and Physical Plausibility (QP) provide distinct RL reward dimensions and street-view editing evaluation metrics.</p></article>
-<article><span class="stage-label">03 / Online reinforcement learning</span><h3>Optimize multiple rewards</h3><p>Flow-GRPO updates the SFT-initialized LoRA policy using VLM-scored candidates. GDPO normalizes each reward dimension independently before aggregation to account for their unequal variability.</p></article></div></section>
-<section class="section wrap" id="results"><h2>Results</h2>
-<figure class="pdf-table" id="table-2"><p class="table-caption" id="table-2-caption"><em><strong>Table 2.</strong> Quantitative comparison with general image editing models on VIGOR-his.</em></p><a href="assets/table2.png" target="_blank" rel="noopener" aria-label="Open Table 2 at full resolution"><img src="assets/table2.png" width="2400" height="810" alt="Table 2, cropped directly from the paper PDF. Table 2. Quantitative comparison with general image editing models on VIGOR-his." loading="lazy"></a></figure>
-<figure class="pdf-table" id="table-3"><p class="table-caption" id="table-3-caption"><em><strong>Table 3.</strong> Quantitative comparison with cross-view generation models on VIGOR-his.</em></p><a href="assets/table3.png" target="_blank" rel="noopener" aria-label="Open Table 3 at full resolution"><img src="assets/table3.png" width="2400" height="432" alt="Table 3, cropped directly from the paper PDF. Table 3. Quantitative comparison with cross-view generation models on VIGOR-his." loading="lazy"></a></figure>
-<figure class="pdf-table compact-table" id="table-4"><p class="table-caption" id="table-4-caption"><em><strong>Table 4.</strong> Ablations of CrossTimeEdit under the same VLM protocol.</em></p><a href="assets/table4.png" target="_blank" rel="noopener" aria-label="Open Table 4 at full resolution"><img src="assets/table4.png" width="1212" height="504" alt="Table 4, cropped directly from the paper PDF. Table 4. Ablations of CrossTimeEdit under the same VLM protocol." loading="lazy"></a></figure>
-<figure id="figure-3"><a href="assets/figure3.webp" target="_blank" rel="noopener" aria-label="Open Figure 3 at full resolution"><img width="3000" height="2618" src="assets/figure3.webp" alt="Qualitative comparison on five VIGOR-his cases. For readability, the satellite-based instructions shown in the figure are simplified for visualization." loading="lazy"></a><figcaption><em><strong>Figure 3.</strong> Qualitative comparison on five VIGOR-his cases. For readability, the satellite-based instructions shown in the figure are simplified for visualization.</em></figcaption></figure>
-<figure id="figure-7"><a href="assets/figure7.webp" target="_blank" rel="noopener" aria-label="Open Figure 7 at full resolution"><img width="3000" height="2206" src="assets/figure7.webp" alt="Qualitative ablation comparison on three matched locations. Each row shows earlier and recent satellite images, the recent street view, the earlier street-view target, and outputs from the Baseline, w/o SFT, w/o GT, w/o DGN, w/o RL, and Full variants. For readability, the satellite-based instructions shown in the figure are simplified for visualization." loading="lazy"></a><figcaption><em><strong>Figure 7.</strong> Qualitative ablation comparison on three matched locations. Each row shows earlier and recent satellite images, the recent street view, the earlier street-view target, and outputs from the Baseline, w/o SFT, w/o GT, w/o DGN, w/o RL, and Full variants. For readability, the satellite-based instructions shown in the figure are simplified for visualization.</em></figcaption></figure>
-<figure id="figure-8"><a href="assets/figure8.webp" target="_blank" rel="noopener" aria-label="Open Figure 8 at full resolution"><img width="3000" height="1068" src="assets/figure8.webp" alt="Qualitative comparison with cross-view generation models. Each row shows an earlier satellite image, outputs from Sat2Density and ControlS2S, the CrossTimeEdit output, and the corresponding earlier street-view ground truth." loading="lazy"></a><figcaption><em><strong>Figure 8.</strong> Qualitative comparison with cross-view generation models. Each row shows an earlier satellite image, outputs from Sat2Density and ControlS2S, the CrossTimeEdit output, and the corresponding earlier street-view ground truth.</em></figcaption></figure>
+
+<section class="section wrap" id="dataset">
+  <h2>VIGOR-his</h2>
+  <div class="prose"><p>VIGOR-his provides <strong>43,653 location-level cross-view quadruplets</strong> across <strong>11 cities on three continents</strong>, pairing earlier and recent street and satellite views approximately a decade apart. Change categories, satellite-based change descriptions, and local editing instructions support historical street-view generation and location-level urban spatio-temporal analysis.</p></div>
+  <figure class="pdf-table" id="table-1">
+    <p class="table-caption" id="table-1-caption"><em><strong>Table 1.</strong> Comparison with related cross-view and temporal datasets. ✓: provided; ✗: not provided in the cited release.</em></p>
+    <a href="assets/table1.png" target="_blank" rel="noopener" aria-label="Open Table 1 at full resolution">
+      <img src="assets/table1.png" width="2400" height="666" alt="Table 1, cropped directly from the paper PDF. Table 1. Comparison with related cross-view and temporal datasets. ✓: provided; ✗: not provided in the cited release." loading="lazy">
+      <span class="zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>Expand</span>
+    </a>
+  </figure>
+  <figure id="figure-2">
+    <a href="assets/figure2.webp" target="_blank" rel="noopener" aria-label="Open Figure 2 at full resolution">
+      <img width="3000" height="1512" src="assets/figure2.webp" alt="VIGOR-his dataset construction pipeline, including data preprocessing, viewpoint screening and change classification, cross-view and temporal consistency screening, satellite-based change description generation, local editing instruction generation, and instruction consistency validation. Temporal satellite differences guide instructions describing the earlier states of changed regions, while recent street views anchor viewpoint and unchanged appearance." loading="lazy">
+      <span class="zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>Expand</span>
+    </a>
+    <figcaption><em><strong>Figure 2.</strong> VIGOR-his dataset construction pipeline, including data preprocessing, viewpoint screening and change classification, cross-view and temporal consistency screening, satellite-based change description generation, local editing instruction generation, and instruction consistency validation. Temporal satellite differences guide instructions describing the earlier states of changed regions, while recent street views anchor viewpoint and unchanged appearance.</em></figcaption>
+  </figure>
+
+  <div class="stages flow-grid flow-4">
+    <article class="flow-card" data-step="01">
+      <div class="flow-head">
+        <span class="flow-node" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        </span>
+        <span class="stage-label">Stage 1</span>
+      </div>
+      <h3>Data collection and pre-processing</h3>
+      <p>Collect earlier and recent observations, pair images using panorama identifiers, capture times, and GPS coordinates, and align panoramas to a common north-facing convention.</p>
+      <span class="flow-connector" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+    </article>
+    <article class="flow-card" data-step="02">
+      <div class="flow-head">
+        <span class="flow-node" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+        </span>
+        <span class="stage-label">Stage 2</span>
+      </div>
+      <h3>Change classification and consistency screening</h3>
+      <p>Screen viewpoint alignment, classify building and road changes, and retain quadruplets that pass the applicable cross-view and temporal consistency checks.</p>
+      <span class="flow-connector" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+    </article>
+    <article class="flow-card" data-step="03">
+      <div class="flow-head">
+        <span class="flow-node" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </span>
+        <span class="stage-label">Stage 3</span>
+      </div>
+      <h3>Satellite-grounded instruction generation</h3>
+      <p>Describe temporal satellite changes along four viewing directions and translate them into local instructions specifying earlier states and unchanged content.</p>
+      <span class="flow-connector" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+    </article>
+    <article class="flow-card" data-step="04">
+      <div class="flow-head">
+        <span class="flow-node" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </span>
+        <span class="stage-label">Stage 4</span>
+      </div>
+      <h3>Instruction validation</h3>
+      <p>Validate instructions against paired street views to check whether requested edits agree with earlier observations and preserve unchanged regions.</p>
+    </article>
+  </div>
+
+  <figure id="figure-6">
+    <a href="assets/figure6.webp" target="_blank" rel="noopener" aria-label="Open Figure 6 at full resolution">
+      <img width="3000" height="2455" src="assets/figure6.webp" alt="Representative VIGOR-his samples and their complete local editing instructions. Each sample contains a temporal cross-view quadruplet of co-located earlier/recent satellite images and street-view panoramas. From top to bottom, the examples cover no change (two locations), building changes, road changes, and combined building and road changes. The instructions organize the panorama by viewing direction and specify region-level `MODIFY' or `PRESERVE' operations." loading="lazy">
+      <span class="zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>Expand</span>
+    </a>
+    <figcaption><em><strong>Figure 6.</strong> Representative VIGOR-his samples and their complete local editing instructions. Each sample contains a temporal cross-view quadruplet of co-located earlier/recent satellite images and street-view panoramas. From top to bottom, the examples cover no change (two locations), building changes, road changes, and combined building and road changes. The instructions organize the panorama by viewing direction and specify region-level `MODIFY' or `PRESERVE' operations.</em></figcaption>
+  </figure>
 </section>
-<section class="section wrap" id="resources"><h2>Resources</h2><div class="resources"><a href="https://arxiv.org/abs/2609.36616"><strong>Paper</strong><span>arXiv:2609.36616</span></a><a href="https://github.com/LuHanwen67/CrossTimeEdit-release"><strong>Code</strong><span>GitHub release</span></a><a href="https://huggingface.co/LuHanwen/CrossTimeEdit-LoRA"><strong>Model weights</strong><span>Hugging Face</span></a><a href="https://huggingface.co/datasets/LuHanwen/VIGOR-his-metadata"><strong>VIGOR-his metadata</strong><span>Hugging Face</span></a></div></section>
-<section class="section wrap" id="citation"><h2>Citation</h2><pre><code>@article{lu2026crosstimeedit,
-  title   = {{CrossTimeEdit}: A Decade-Spanning Cross-View Dataset and Reward-Guided Editing for Historical Street-View Generation},
-  author  = {Lu, Hanwen and He, Jun and Yang, Mingjia and Wei, Hao and Huang, Jinhao and Lin, Yi and Zhang, Xiang},
-  journal = {arXiv preprint arXiv:2609.36616},
-  year    = {2026},
-  url     = {https://arxiv.org/abs/2609.36616}
-}</code></pre></section>
-</main><footer class="wrap"><em>CrossTimeEdit</em><span>Sun Yat-sen University · 2026</span></footer>
+
+<section class="section wrap" id="method">
+  <h2>CrossTimeEdit</h2>
+  <div class="prose"><p>CrossTimeEdit formulates historical street-view generation as local image editing. A recent street view constrains viewpoint and unchanged appearance, while a satellite-derived instruction specifies the earlier states of changed regions. Earlier street views provide supervision and evaluation targets, but are not generation inputs.</p></div>
+  <div class="method-steps flow-grid flow-3">
+    <article class="flow-card" data-step="01">
+      <div class="flow-head">
+        <span class="flow-node" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </span>
+        <span class="stage-label">01 / Supervised initialization</span>
+      </div>
+      <h3>Learn editing and preservation</h3>
+      <p>We train LoRA adapters on FLUX.2 [Klein] 4B using VIGOR-his. Changed samples teach historical editing, while no-change samples provide identity supervision for content preservation.</p>
+      <span class="flow-connector" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+    </article>
+    <article class="flow-card" data-step="02">
+      <div class="flow-head">
+        <span class="flow-node" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        </span>
+        <span class="stage-label">02 / Three-criterion rewards</span>
+      </div>
+      <h3>Assess complementary requirements</h3>
+      <p>Instruction Alignment (IA), Background Preservation (BP), and Quality and Physical Plausibility (QP) provide distinct RL reward dimensions and street-view editing evaluation metrics.</p>
+      <span class="flow-connector" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+    </article>
+    <article class="flow-card" data-step="03">
+      <div class="flow-head">
+        <span class="flow-node" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+        </span>
+        <span class="stage-label">03 / Online reinforcement learning</span>
+      </div>
+      <h3>Optimize multiple rewards</h3>
+      <p>Flow-GRPO updates the SFT-initialized LoRA policy using VLM-scored candidates. GDPO normalizes each reward dimension independently before aggregation to account for their unequal variability.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section wrap" id="results">
+  <h2>Results</h2>
+  <figure class="pdf-table" id="table-2">
+    <p class="table-caption" id="table-2-caption"><em><strong>Table 2.</strong> Quantitative comparison with general image editing models on VIGOR-his.</em></p>
+    <a href="assets/table2.png" target="_blank" rel="noopener" aria-label="Open Table 2 at full resolution">
+      <img src="assets/table2.png" width="2400" height="810" alt="Table 2, cropped directly from the paper PDF. Table 2. Quantitative comparison with general image editing models on VIGOR-his." loading="lazy">
+      <span class="zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>Expand</span>
+    </a>
+  </figure>
+  <figure class="pdf-table" id="table-3">
+    <p class="table-caption" id="table-3-caption"><em><strong>Table 3.</strong> Quantitative comparison with cross-view generation models on VIGOR-his.</em></p>
+    <a href="assets/table3.png" target="_blank" rel="noopener" aria-label="Open Table 3 at full resolution">
+      <img src="assets/table3.png" width="2400" height="432" alt="Table 3, cropped directly from the paper PDF. Table 3. Quantitative comparison with cross-view generation models on VIGOR-his." loading="lazy">
+      <span class="zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>Expand</span>
+    </a>
+  </figure>
+  <figure class="pdf-table compact-table" id="table-4">
+    <p class="table-caption" id="table-4-caption"><em><strong>Table 4.</strong> Ablations of CrossTimeEdit under the same VLM protocol.</em></p>
+    <a href="assets/table4.png" target="_blank" rel="noopener" aria-label="Open Table 4 at full resolution">
+      <img src="assets/table4.png" width="1212" height="504" alt="Table 4, cropped directly from the paper PDF. Table 4. Ablations of CrossTimeEdit under the same VLM protocol." loading="lazy">
+      <span class="zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>Expand</span>
+    </a>
+  </figure>
+  <figure id="figure-3">
+    <a href="assets/figure3.webp" target="_blank" rel="noopener" aria-label="Open Figure 3 at full resolution">
+      <img width="3000" height="2618" src="assets/figure3.webp" alt="Qualitative comparison on five VIGOR-his cases. For readability, the satellite-based instructions shown in the figure are simplified for visualization." loading="lazy">
+      <span class="zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>Expand</span>
+    </a>
+    <figcaption><em><strong>Figure 3.</strong> Qualitative comparison on five VIGOR-his cases. For readability, the satellite-based instructions shown in the figure are simplified for visualization.</em></figcaption>
+  </figure>
+  <figure id="figure-7">
+    <a href="assets/figure7.webp" target="_blank" rel="noopener" aria-label="Open Figure 7 at full resolution">
+      <img width="3000" height="2206" src="assets/figure7.webp" alt="Qualitative ablation comparison on three matched locations. Each row shows earlier and recent satellite images, the recent street view, the earlier street-view target, and outputs from the Baseline, w/o SFT, w/o GT, w/o DGN, w/o RL, and Full variants. For readability, the satellite-based instructions shown in the figure are simplified for visualization." loading="lazy">
+      <span class="zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>Expand</span>
+    </a>
+    <figcaption><em><strong>Figure 7.</strong> Qualitative ablation comparison on three matched locations. Each row shows earlier and recent satellite images, the recent street view, the earlier street-view target, and outputs from the Baseline, w/o SFT, w/o GT, w/o DGN, w/o RL, and Full variants. For readability, the satellite-based instructions shown in the figure are simplified for visualization.</em></figcaption>
+  </figure>
+  <figure id="figure-8">
+    <a href="assets/figure8.webp" target="_blank" rel="noopener" aria-label="Open Figure 8 at full resolution">
+      <img width="3000" height="1068" src="assets/figure8.webp" alt="Qualitative comparison with cross-view generation models. Each row shows an earlier satellite image, outputs from Sat2Density and ControlS2S, the CrossTimeEdit output, and the corresponding earlier street-view ground truth." loading="lazy">
+      <span class="zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>Expand</span>
+    </a>
+    <figcaption><em><strong>Figure 8.</strong> Qualitative comparison with cross-view generation models. Each row shows an earlier satellite image, outputs from Sat2Density and ControlS2S, the CrossTimeEdit output, and the corresponding earlier street-view ground truth.</em></figcaption>
+  </figure>
+</section>
+
+<section class="section wrap" id="resources">
+  <h2>Resources</h2>
+  <div class="resources">
+    <a href="https://arxiv.org/abs/2609.36616" target="_blank" rel="noopener">
+      <span class="res-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+      <span class="res-body"><strong>Paper</strong><span>arXiv:2609.36616</span></span>
+      <span class="res-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a href="https://github.com/LuHanwen67/CrossTimeEdit-release" target="_blank" rel="noopener">
+      <span class="res-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></span>
+      <span class="res-body"><strong>Code</strong><span>GitHub release</span></span>
+      <span class="res-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a href="https://huggingface.co/LuHanwen/CrossTimeEdit-LoRA" target="_blank" rel="noopener">
+      <span class="res-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span>
+      <span class="res-body"><strong>Model weights</strong><span>Hugging Face</span></span>
+      <span class="res-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a href="https://huggingface.co/datasets/LuHanwen/VIGOR-his-metadata" target="_blank" rel="noopener">
+      <span class="res-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span>
+      <span class="res-body"><strong>VIGOR-his metadata</strong><span>Hugging Face</span></span>
+      <span class="res-arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+
+<section class="section wrap" id="citation">
+  <h2>Citation</h2>
+  <div class="citation-card">
+    <div class="citation-bar">
+      <span class="citation-lang">BibTeX</span>
+      <button type="button" class="copy-btn" data-copy-target="bibtex-code" aria-label="Copy BibTeX citation">
+        <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span class="copy-label">Copy</span>
+      </button>
+    </div>
+    <pre><code id="bibtex-code">@inproceedings{lu2027crosstimeedit,
+  title     = {{CrossTimeEdit}: A Decade-Spanning Cross-View Dataset and Reward-Guided Editing for Historical Street-View Generation},
+  author    = {Lu, Hanwen and He, Jun and Yang, Mingjia and Wei, Hao and Huang, Jinhao and Lin, Yi and Zhang, Xiang},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2609.36616}
+}</code></pre>
+  </div>
+</section>
+</main>
+
+<footer class="wrap"><em>CrossTimeEdit</em><span>Sun Yat-sen University · 2026</span></footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+  <div class="lightbox-backdrop" data-lightbox-close></div>
+  <div class="lightbox-dialog">
+    <div class="lightbox-toolbar">
+      <a class="lightbox-open" href="#" target="_blank" rel="noopener">Open full image ↗</a>
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close preview">✕</button>
+    </div>
+    <div class="lightbox-body">
+      <img src="" alt="">
+    </div>
+    <p class="lightbox-caption"></p>
+  </div>
+</div>
 </body>
 </html>

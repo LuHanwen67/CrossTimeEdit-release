@@ -7,6 +7,7 @@ Hanwen Lu<sup>1,*</sup> &nbsp; Jun He<sup>1,*</sup> &nbsp; Mingjia Yang<sup>1</s
 </p>
 
 <p align="center">
+<a href="https://iclr.cc/"><img src="https://img.shields.io/badge/ICLR-2027-1d4f7a?style=flat-square" alt="ICLR 2027"></a>
 <a href="https://arxiv.org/abs/2609.36616"><img src="https://img.shields.io/badge/arXiv-2609.36616-b31b1b?style=flat-square" alt="arXiv paper"></a>
 <a href="https://luhanwen67.github.io/CrossTimeEdit-release/"><img src="https://img.shields.io/badge/Project-Page-246b96?style=flat-square" alt="Project page"></a>
 <a href="https://huggingface.co/LuHanwen/CrossTimeEdit-LoRA"><img src="https://img.shields.io/badge/Hugging_Face-Model-307c73?style=flat-square" alt="Model weights"></a>
@@ -213,11 +214,11 @@ The configuration uses Flow-GRPO with GDPO normalization and IA/BP/QP reward wei
 ## 📖 Citation
 
 ```bibtex
-@article{lu2026crosstimeedit,
-  title   = {{CrossTimeEdit}: A Decade-Spanning Cross-View Dataset and Reward-Guided Editing for Historical Street-View Generation},
-  author  = {Lu, Hanwen and He, Jun and Yang, Mingjia and Wei, Hao and Huang, Jinhao and Lin, Yi and Zhang, Xiang},
-  journal = {arXiv preprint arXiv:2609.36616},
-  year    = {2026},
-  url     = {https://arxiv.org/abs/2609.36616}
+@inproceedings{lu2027crosstimeedit,
+  title     = {{CrossTimeEdit}: A Decade-Spanning Cross-View Dataset and Reward-Guided Editing for Historical Street-View Generation},
+  author    = {Lu, Hanwen and He, Jun and Yang, Mingjia and Wei, Hao and Huang, Jinhao and Lin, Yi and Zhang, Xiang},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2609.36616}
 }
 ```

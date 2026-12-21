@@ -196,11 +196,26 @@ h1 {
 }
 h1 em {
   font-style: italic;
-  background: linear-gradient(135deg, #163750 0%, #205c8a 58%, #26766e 100%);
+  background: linear-gradient(
+    110deg,
+    #153b5c 0%,
+    #1e6ea8 22%,
+    #249c8e 44%,
+    #3d7be0 68%,
+    #1d649b 86%,
+    #153b5c 100%
+  );
+  background-size: 280% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   padding-right: 4px;
+  animation: title-gradient 7s ease-in-out infinite;
+}
+@keyframes title-gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 .subtitle {
   max-width: 960px;
@@ -848,10 +863,13 @@ footer em {
 /* Scroll reveal animation */
 .reveal-ready [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
-  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
+}
+.reveal-ready [data-reveal].is-resetting {
+  transition: none;
 }
 .reveal-ready [data-reveal].is-visible {
   opacity: 1;
@@ -927,6 +945,7 @@ footer em {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .button, .flow-card, .resources > a, .flow-connector svg { transition: none; }
+  h1 em { animation: none; }
   .map-backdrop::before { animation: none; will-change: auto; }
   .reveal-ready [data-reveal] { opacity: 1; transform: none; transition: none; will-change: auto; }
 }
